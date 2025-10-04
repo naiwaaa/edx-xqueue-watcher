@@ -1,0 +1,15 @@
+FROM python:3.6.10-slim-stretch
+
+ARG USERID=1000
+ENV PYTHONPATH=/app
+
+WORKDIR /app
+
+COPY dist/mock_xqueue dist/xqueue_watcher dockerfiles/bin ./
+
+RUN mkdir -p config logs code_grader && \
+    chmod a+x ./*.sh && \
+    ./create-user.sh $USERID
+
+ENTRYPOINT ["./entrypoint.sh"]
+CMD ["./xqueue_watcher", "/app/config"]

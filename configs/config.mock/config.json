@@ -1,0 +1,11 @@
+{
+  "queue_name": "openedx",
+  "server": "http://localhost:5000",
+  "username": "lms",
+  "password": "lms",
+  "grader_root": "./tests/fixtures/safe_grader",
+  "retry_interval": "3",
+  "pull_interval": "3",
+  "connections": 1,
+  "sentry_dsn": ""
+}

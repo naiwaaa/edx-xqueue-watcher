@@ -1,0 +1,9 @@
+{
+  "queue_name": "randomqueue",
+  "server": "http://somerandomhost/",
+  "username": "lms",
+  "password": "lms",
+  "grader_root": "/randomdirectory",
+  "retry_interval": "0",
+  "pull_interval": "0"
+}

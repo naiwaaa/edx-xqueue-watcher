@@ -1,0 +1,11 @@
+{
+  "queue_name": "openedx",
+  "server": "http://xqueue:8000/",
+  "username": "lms",
+  "password": "lms",
+  "grader_root": "/app",
+  "retry_interval": "5",
+  "pull_interval": "5",
+  "connections": 1,
+  "sentry_dsn": "{{sentry_dsn}}"
+}

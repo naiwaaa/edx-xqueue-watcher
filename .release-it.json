@@ -1,0 +1,10 @@
+{
+  "git": {
+    "requireCleanWorkingDir": false,
+    "requireBranch": "master"
+  },
+  "gitlab": {
+    "release": true,
+    "assets": []
+  }
+}

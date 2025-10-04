@@ -1,0 +1,107 @@
+pre {
+  overflow: hidden;
+  white-space: pre-wrap;
+}
+
+.external-grader-message section {
+  padding-top: 22.5px;
+  padding-left: 15px;
+  background-color: #fafafa;
+  color: #2c2c2c;
+  font-size: 1em;
+  font-family: monospace;
+}
+
+.external-grader-message section header {
+  font-size: 1.4em;
+}
+
+.external-grader-message section .longform {
+  margin: 0;
+  padding: 0;
+}
+
+.external-grader-message section .longform .result-errors {
+  margin: 3.75px;
+  padding: 7.5px 7.5px 7.5px 30px;
+  background: url("./images/incorrect-icon.png") center left no-repeat;
+}
+
+.external-grader-message section .longform .result-errors li {
+  color: #b00;
+}
+
+.external-grader-message section .longform .result-output {
+  margin: 3.75px;
+  padding: 15px 0 11.25px 50px;
+  border-top: 1px solid #ddd;
+  border-left: 15px solid #fafafa;
+}
+
+.external-grader-message section .longform .result-output h4 {
+  font-size: 1em;
+  font-family: monospace;
+}
+
+.external-grader-message section .longform .result-output dl {
+  margin: 0;
+}
+
+.external-grader-message section .longform .result-output dt {
+  margin-top: 15px;
+}
+
+.external-grader-message section .longform .result-output dd {
+  margin-left: 24pt;
+}
+
+.external-grader-message section .longform .result-correct {
+  background: url("./images/correct-icon.png") left 20px no-repeat;
+}
+
+.external-grader-message
+  section
+  .longform
+  .result-correct
+  .result-actual-output {
+  color: #090;
+}
+
+.external-grader-message section .longform .result-partially-correct {
+  background: url("./images/partially-correct-icon.png") left 20px no-repeat;
+}
+
+.external-grader-message
+  section
+  .longform
+  .result-partially-correct
+  .result-actual-output {
+  color: #090;
+}
+
+.external-grader-message section .longform .result-incorrect {
+  background: url("./images/incorrect-icon.png") left 20px no-repeat;
+}
+
+.external-grader-message
+  section
+  .longform
+  .result-incorrect
+  .result-actual-output {
+  color: #b00;
+}
+
+.external-grader-message section .longform .markup-text {
+  margin: 3.75px;
+  padding: 15px 0 15px 50px;
+  border-top: 1px solid #ddd;
+  border-left: 20px solid #fafafa;
+}
+
+.external-grader-message section .longform .markup-text bs {
+  color: #b00;
+}
+
+.external-grader-message section .longform .markup-text bg {
+  color: #bda046;
+}

@@ -1,0 +1,31 @@
+FROM python:3.6.10-slim-stretch
+
+WORKDIR /app
+
+COPY requirements.txt requirements.txt
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends git binutils libxml2-dev libxslt-dev && \
+    pip install \
+        --disable-pip-version-check \
+        --no-cache-dir \
+        -r requirements.txt && \
+    pip install pyinstaller flask
+
+# fix maximum recursion depth exceeded
+# https://github.com/pyinstaller/pyinstaller/issues/4346
+RUN pip uninstall -y pydantic && \
+    SKIP_CYTHON=1 pip install git+https://github.com/samuelcolvin/pydantic.git@v1.8.1
+
+COPY xqueue_watcher xqueue_watcher/
+COPY mock_xqueue mock_xqueue/
+COPY bin bin/
+COPY xqueue_watcher.spec mock_xqueue.spec ./
+
+# Configure new user
+COPY ./dockerfiles/bin .
+RUN chmod a+x *.sh
+ARG USERID=1000
+RUN ./create-user.sh $USERID
+
+ENTRYPOINT ["./entrypoint.sh"]

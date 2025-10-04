@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mock XQueue</title>
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/tachyons@4.12.0/css/tachyons.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app" class="flex ma2 sans-serif">
+      <div class="w-50 mr3">
+        <form @submit.prevent="handleSubmit">
+          <div class="flex flex-column">
+            <label class="b mb2">Student response:</label>
+            <textarea
+              rows="15"
+              v-model="student_response"
+              class="input-reset code ba pa2"
+            >
+            </textarea>
+          </div>
+          <div class="flex flex-column">
+            <label class="b mt4 mb2">Grader payload:</label>
+            <textarea
+              rows="5"
+              v-model="grader_payload"
+              class="input-reset code ba pa2"
+            ></textarea>
+          </div>
+
+          <input
+            type="submit"
+            value="Submit"
+            class="mt4 pa2 input-reset ba bg-blue white dim pointer dib"
+          />
+        </form>
+      </div>
+
+      <div class="w-50 pa2 outline">
+        <button
+          @click="handleClick"
+          class="pa2 ba bg-blue white input-reset dim pointer"
+        >
+          Get grade result
+        </button>
+        <div v-html="grade_result" class="external-grader-message pa2"></div>
+      </div>
+    </div>
+
+    <script>
+      var app = new Vue({
+        el: "#app",
+        data: {
+          student_response: "def sigmoid(x):\n    pass",
+          grader_payload: '{"problem": "sigmoid"}',
+          grade_result: "",
+        },
+        methods: {
+          handleSubmit: function (event) {
+            const params = new URLSearchParams();
+            params.append("student_response", this.student_response);
+            params.append("grader_payload", this.grader_payload);
+            console.log(this.grader_payload);
+
+            axios.post("/submit/", params).then((res) => {
+              this.grade_result = "Waiting for grade result....";
+              setTimeout(() => {
+                this.handleClick();
+              }, 3000);
+            });
+          },
+
+          handleClick: function () {
+            this.grade_result = "Waiting for grade result...";
+            axios.get("/get_result/").then((res) => {
+              if (res.data.return_code == 0) {
+                result = JSON.parse(res.data.content);
+                this.grade_result = result.msg;
+              } else {
+                this.grade_result =
+                  "Cannot retrieve any grade result. Please press the above button or submit again.";
+              }
+            });
+          },
+        },
+      });
+    </script>
+  </body>
+</html>

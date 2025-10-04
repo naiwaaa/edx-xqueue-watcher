@@ -1,0 +1,16 @@
+version: "3.7"
+
+services:
+  xqueue_watcher:
+    image: xqueue-watcher:0.0.1
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./configs/config.prod/:/app/config/:ro
+      - ./logs/:/app/logs/
+    restart: unless-stopped
+
+networks:
+  default:
+    external:
+      name: tutor_local_default

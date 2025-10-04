@@ -1,0 +1,33 @@
+image: python:3.6.12-slim-buster
+
+before_script:
+  - apt-get update
+  - apt-get install -y --no-install-recommends make git binutils libxml2-dev libxslt-dev
+  - pip install poetry pyinstaller
+  - poetry install
+  - poetry run pip install --upgrade pip
+  - poetry --version
+  - poetry run pip uninstall -y pydantic
+  - SKIP_CYTHON=1 poetry run pip install git+https://github.com/samuelcolvin/pydantic.git@v1.8.1
+
+stages:
+  - Test
+  - Deploy
+
+test:
+  stage: Test
+  script:
+    - make test
+  artifacts:
+    reports:
+      cobertura: coverage.xml
+
+#build:
+#  stage: Test
+#  script:
+#    - pyinstaller xqueue_watcher.spec
+#    - pyinstaller mock_xqueue.spec
+#  artifacts:
+#    paths:
+#      - dist/xqueue_watcher
+#      - dist/mock_xqueue
